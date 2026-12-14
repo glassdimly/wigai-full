@@ -17,6 +17,7 @@ import io.github.fabb.wigai.features.ClipSceneController;
 import io.github.fabb.wigai.features.ProjectController;
 import io.modelcontextprotocol.server.*;
 import io.modelcontextprotocol.server.transport.*;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.eclipse.jetty.servlet.ServletHolder;
 import io.github.fabb.wigai.mcp.tool.StatusTool;
@@ -136,7 +137,12 @@ public class McpServerManager {
      */
     public ServletHolder createMcpServlet(String endpointPath) throws Exception {
         // 1. Instantiate ObjectMapper
-        ObjectMapper objectMapper = new ObjectMapper();
+        // MCP SDK 0.11 deserializes ClientCapabilities strictly, so a modern client
+        // sending capabilities.elicitation.form (spec 2025-11-25) makes initialize
+        // fail with HTTP 400 "Unrecognized field \"form\"". Ignoring unknown
+        // properties keeps the handshake working for current and future clients.
+        ObjectMapper objectMapper = new ObjectMapper()
+            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
         // 2. Instantiate HttpServletStreamableServerTransportProvider
         this.transportProvider = HttpServletStreamableServerTransportProvider
