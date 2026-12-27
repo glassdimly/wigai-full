@@ -33,8 +33,8 @@ dependencies {
     testImplementation("io.modelcontextprotocol.sdk:mcp-test")
 
     // Jetty 11 for embedded server and servlet support (EE9)
-    implementation("org.eclipse.jetty:jetty-server:11.0.20")
-    implementation("org.eclipse.jetty:jetty-servlet:11.0.20")
+    implementation("org.eclipse.jetty:jetty-server:11.0.26")
+    implementation("org.eclipse.jetty:jetty-servlet:11.0.26")
 
     // Use JUnit Jupiter for testing
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
